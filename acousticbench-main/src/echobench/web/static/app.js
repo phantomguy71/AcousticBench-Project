@@ -115,7 +115,6 @@ function vDatasets() {
   <label>Kind <select name="domain"><option value="simulated">simulated</option><option value="real">real</option></select></label>
   <label>Shape <select name="layout"><option value="class_folders">class folders</option><option value="csv">manifest.csv</option></select></label>
   <label>Folder <input name="root_path" required placeholder="C:\\recordings\\room-a"></label>
-  <label>Notes <textarea name="description"></textarea></label>
   <button class="primary" type="submit">Save set</button></form></div>`;
 }
 function modelOpts() { return S.models.map((m) => opt(m.id, `${m.id} — ${m.name}`)).join(""); }
@@ -128,8 +127,6 @@ function vEvaluate() {
   <label>Synthetic <select name="sim_dataset_id">${dsOpts("simulated")}</select></label>
   <label>Measured <select name="real_dataset_id">${dsOpts("real")}</select></label>
   <label>Rate <input name="sample_rate" type="number" value="16000"></label>
-  <label>Clip cap (s) <input name="max_seconds" type="number" value="30" step="0.1"></label>
-  <label>Notes <textarea name="notes"></textarea></label>
   <button class="primary" type="submit" ${S.busy ? "disabled" : ""}>Launch</button></form>
   <div class="panel"><h2>Models</h2><table><tr><th>ID</th><th>Title</th></tr>${S.models.map((m) => `<tr><td>${esc(m.id)}</td><td>${esc(m.name)}</td></tr>`).join("")}</table></div></div>`;
 }
@@ -161,7 +158,7 @@ async function send(f) {
   if (f.dataset.form === "dataset") { await api("/api/datasets", { method: "POST", body: JSON.stringify(data) }); say("Dataset registered."); }
   if (f.dataset.form === "evaluate") {
     S.busy = true; draw();
-    const body = { ...data, sample_rate: Number(data.sample_rate), max_seconds: Number(data.max_seconds) };
+    const body = { ...data, sample_rate: Number(data.sample_rate), max_seconds: 30, notes: "" };
     if (data.mode === "paired") await api("/api/evaluations/paired", { method: "POST", body: JSON.stringify(body) });
     else await api("/api/evaluations", { method: "POST", body: JSON.stringify(body) });
     say("Run queued; watch the Runs tab.");
