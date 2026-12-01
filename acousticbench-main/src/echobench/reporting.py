@@ -5,7 +5,7 @@ from __future__ import annotations
 import html
 import json
 
-from echobench import ADVISOR, PROJECT_LABEL, SYNTH_CAVEAT, TEAM
+from echobench import PROJECT_LABEL, SYNTH_CAVEAT
 
 
 def _fmt(v) -> str:  # noqa: ANN001
@@ -19,7 +19,6 @@ def _fmt(v) -> str:  # noqa: ANN001
 def run_markdown(run: dict) -> str:
     s = run.get("summary") or {}
     parts = [f"# {PROJECT_LABEL} run report", "",
-             f"- Team: {', '.join(TEAM)}", f"- Advisor: {ADVISOR}",
              f"- Run `{run['id']}` · status {run['status']}", f"- Created {run.get('created_at', '')}",
              f"- Model {run.get('model_name')} (`{run.get('model_id')}`)",
              f"- Dataset {run.get('dataset_name')} (`{run.get('dataset_domain')}`)",
@@ -53,7 +52,6 @@ def run_markdown(run: dict) -> str:
 
 def compare_markdown(comp: dict, sim: dict, real: dict) -> str:
     parts = [f"# {PROJECT_LABEL} sim-to-real comparison", "",
-             f"- Team: {', '.join(TEAM)}", f"- Advisor: {ADVISOR}",
              f"- {comp.get('gap_definition')}",
              f"- Simulated `{sim['id']}` {sim.get('dataset_name')} · {sim.get('model_name')}",
              f"- Real `{real['id']}` {real.get('dataset_name')} · {real.get('model_name')}", ""]
@@ -159,8 +157,7 @@ def regression_alerts(runs: list[dict], *, tol_f1: float = 0.03, tol_mae: float 
 
 
 def draft_markdown(*, t60_comp, t60_sim, t60_real, room_comp, room_sim, room_real, range_run, events_run) -> str:
-    lines = [f"# {PROJECT_LABEL} — working draft (team report)", "",
-             f"Team {', '.join(TEAM)} · Advisor {ADVISOR}", "",
+    lines = [f"# {PROJECT_LABEL} — working draft (report)", "",
              "This draft is generated from completed harness runs. Demo synthetic scores are not findings.", "",
              f"## T60: simulated MAE {_fmt((t60_sim.get('summary') or {}).get('mae'))}, "
              f"real MAE {_fmt((t60_real.get('summary') or {}).get('mae'))}",
