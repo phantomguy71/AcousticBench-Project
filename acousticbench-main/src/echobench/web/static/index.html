@@ -8,25 +8,28 @@
 </head>
 <body>
 <div class="shell">
-<aside class="rail">
-  <div class="brand">
-    <h1>AcousticBench <span>Studio</span></h1>
-    <p class="sub">Test room-sound models on synthetic + measured clips.</p>
-  </div>
-  <nav aria-label="Sections">
-    <button data-view="overview" class="rail-btn">Overview</button>
-    <button data-view="datasets" class="rail-btn">Datasets</button>
-    <button data-view="evaluate" class="rail-btn">Evaluate</button>
-    <button data-view="runs" class="rail-btn">Runs</button>
-    <button data-view="compare" class="rail-btn">Compare</button>
-    <button data-view="leaderboard" class="rail-btn">Leaderboard</button>
-  </nav>
-</aside>
-<div class="stage">
-  <p class="flash" id="flash" role="status"></p>
-  <main id="main"><p class="muted">Warming up&hellip;</p></main>
-  <footer><p>AcousticBench Studio &middot; local harness &middot; CSC 490-D1</p></footer>
+<header class="topbar">
+<div class="brand">
+<span class="mark" aria-hidden="true"></span>
+<div>
+<h1>AcousticBench Studio</h1>
+<p class="sub">Synthetic + measured room-sound evaluations</p>
 </div>
+</div>
+<nav aria-label="Sections">
+<button data-view="overview" class="rail-btn">Overview</button>
+<button data-view="datasets" class="rail-btn">Datasets</button>
+<button data-view="evaluate" class="rail-btn">Evaluate</button>
+<button data-view="runs" class="rail-btn">Runs</button>
+<button data-view="compare" class="rail-btn">Compare</button>
+<button data-view="leaderboard" class="rail-btn">Leaderboard</button>
+</nav>
+</header>
+<main class="stage">
+<p class="flash" id="flash" role="status"></p>
+<div id="main"><p class="muted">Warming up&hellip;</p></div>
+<footer><p>AcousticBench Studio &middot; local evaluation harness</p></footer>
+</main>
 </div>
 <script src="/static/app.js"></script>
 </body>
