@@ -8,28 +8,29 @@
 </head>
 <body>
 <div class="shell">
-<header class="topbar">
-<div class="brand">
-<span class="mark" aria-hidden="true"></span>
-<div>
-<h1>AcousticBench Studio</h1>
-<p class="sub">Synthetic + measured room-sound evaluations</p>
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <div>
+        <h1>AcousticBench Studio</h1>
+        <p class="sub">Synthetic + measured room-sound evaluations</p>
+      </div>
+    </div>
+    <nav aria-label="Sections">
+      <button data-view="overview" class="rail-btn">Overview</button>
+      <button data-view="datasets" class="rail-btn">Datasets</button>
+      <button data-view="evaluate" class="rail-btn">Evaluate</button>
+      <button data-view="runs" class="rail-btn">Runs</button>
+      <button data-view="compare" class="rail-btn">Compare</button>
+      <button data-view="leaderboard" class="rail-btn">Leaderboard</button>
+    </nav>
+  </header>
+  <main class="stage">
+    <div class="notice">Demo build: all audio is synthesized in your browser. Scores illustrate the harness, not findings.</div>
+    <p class="flash" id="flashEl" role="status"></p>
+    <div id="mainCtn"><p class="muted">Warming up…</p></div>
+  </main>
 </div>
-</div>
-<nav aria-label="Sections">
-<button data-view="overview" class="rail-btn">Overview</button>
-<button data-view="datasets" class="rail-btn">Datasets</button>
-<button data-view="evaluate" class="rail-btn">Evaluate</button>
-<button data-view="runs" class="rail-btn">Runs</button>
-<button data-view="compare" class="rail-btn">Compare</button>
-<button data-view="leaderboard" class="rail-btn">Leaderboard</button>
-</nav>
-</header>
-<main class="stage">
-<p class="flash" id="flash" role="status"></p>
-<div id="main"><p class="muted">Warming up&hellip;</p></div>
-</main>
-</div>
-<script src="/static/app.js"></script>
+<script type="module" src="/static/app.js"></script>
 </body>
 </html>
