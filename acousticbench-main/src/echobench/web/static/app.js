@@ -91,18 +91,13 @@ function boardRows(b) {
 }
 function vOverview() {
   const o = S.overview || {};
-  return `<div class="split"><div><div class="grid">
-    <div class="card"><p class="muted">Datasets</p><p class="stat">${o.datasets ?? 0}</p></div>
-    <div class="card"><p class="muted">Models</p><p class="stat">${o.models ?? 0}</p></div>
-    <div class="card"><p class="muted">Runs</p><p class="stat">${o.runs ?? 0}</p></div>
-    <div class="card"><p class="muted">Tasks</p><p>${esc(o.tasks || "")}</p></div></div></div>
-    <div class="panel" style="margin-top:0"><h2>How an evaluation flows</h2>
-    <p>Pick one synthetic set and one measured set, run the same model on both, then open Compare. Each entry keeps its settings, clip outputs, and machine notes.</p>
-    <p class="muted">${esc(o.gap || "")}</p>
-    <div><button class="primary" data-action="nav-evaluate">Start a new evaluation</button>
-    <button data-action="gen">Make demo sets</button>
-    <button data-action="rooms">Make synthetic rooms</button></div></div>
-    <div class="panel"><h2>Recent slips</h2><pre>${esc(JSON.stringify(o.regressions || [], null, 2))}</pre></div></div>`;
+  return `<div class="panel" style="margin-top:0"><h2>Inventory</h2>
+    <table>
+    <tr><td>Datasets</td><td><b>${o.datasets ?? 0}</b></td></tr>
+    <tr><td>Models</td><td><b>${o.models ?? 0}</b></td></tr>
+    <tr><td>Runs</td><td><b>${o.runs ?? 0}</b></td></tr>
+    <tr><td>Tasks</td><td>${esc(o.tasks || "")}</td></tr>
+    </table></div>`;
 }
 function dsTable(rows) {
   if (!rows.length) return `<p class="muted">Nothing here yet. Make the practice sets first.</p>`;
