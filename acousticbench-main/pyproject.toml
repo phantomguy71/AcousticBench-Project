@@ -9,8 +9,6 @@ description = "EchoBench — reproducible sim-to-real benchmark for room-acousti
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [
-  {name = "Malik Williams"},
-  {name = "Isaiah Tijero"},
 ]
 dependencies = [
   "numpy>=1.26",
