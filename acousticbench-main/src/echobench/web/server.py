@@ -10,7 +10,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from echobench import ADVISOR, PROJECT_LABEL, SYNTH_CAVEAT, TEAM, __version__
+from echobench import PROJECT_LABEL, SYNTH_CAVEAT, __version__
 from echobench.comparison import GAP_LINE, compare_pair
 from echobench.engine import run_one
 from echobench.paths import db_file, ensure_importable
@@ -47,7 +47,7 @@ def build_app(root: Path | None = None) -> FastAPI:
     @app.get("/api/overview")
     def _overview() -> dict:
         runs = store.list_runs(cap=2000)
-        return {"project": PROJECT_LABEL, "version": __version__, "team": list(TEAM), "advisor": ADVISOR,
+        return {"project": PROJECT_LABEL, "version": __version__,
                 "datasets": store.dataset_count(), "runs": len(runs),
                 "models": len(list_entries(base, store.extra_models())),
                 "caveat": SYNTH_CAVEAT, "gap": GAP_LINE,
